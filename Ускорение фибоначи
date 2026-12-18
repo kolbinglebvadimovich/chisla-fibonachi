@@ -1,0 +1,28 @@
+#include <iostream>
+#include <vector>
+
+std::vector<long long> memo;
+
+long long fib(int n)
+{
+    if (n <= 1)
+        return n; 
+
+    if (memo[n] != -1)
+        return memo[n];
+
+    memo[n] = fib(n - 1) + fib(n - 2);
+    return memo[n];
+}
+
+int main()
+{
+    int n;
+    std::cout << "Введите n: " << std::endl;
+    std::cin >> n;
+
+    memo.assign(n + 1, -1);
+
+    std::cout << "F(" << n << ") = " << fib(n) << std::endl;
+    return 0;
+}
